@@ -8,7 +8,7 @@ export async function fetchCameras() {
     throw new Error("WOBOT_API_TOKEN is not configured");
   }
 
-  const response = await axios.get(WOBOT_ENDPOINT, {
+  const response = await axios.get(`${WOBOT_ENDPOINT}fetch/cameras`, {
     headers: {
       Authorization: `Bearer ${WOBOT_API_TOKEN}`,
       "Content-Type": "application/json",
@@ -24,7 +24,7 @@ export async function updateCameraStatus(id, status) {
   }
 
   const response = await axios.put(
-    "https://api-app-staging.wobot.ai/app/v1/update/camera/status",
+    `${WOBOT_ENDPOINT}update/camera/status`,
     { id, status },
     {
       headers: {
