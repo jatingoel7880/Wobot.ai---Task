@@ -1,0 +1,453 @@
+:root {
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-roboto: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  font-family: var(--font-inter);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.main {
+  width: 100%;
+  max-width: 1376px;
+  padding: 24px 32px 40px;
+}
+
+.brandLogo {
+  display: block;
+  margin: 24px auto 40px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pageTitle {
+  font-family: var(--font-inter);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #212121;
+}
+
+.description {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #545454;
+}
+
+.searchBox {
+  position: relative;
+  width: 240px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  background-color: #f3f3f4;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 0 40px 0 12px;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-roboto);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #212121;
+}
+
+.searchInput::placeholder {
+  color: #a0a0a0;
+}
+
+.searchButton {
+  position: absolute;
+  right: 12px;
+  width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 4px 12px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  min-width: 148px;
+  height: 32px;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.filterContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterLabel {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #7e7e7e;
+}
+
+.filterIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.filterChevron {
+  width: 20px;
+  height: 20px;
+}
+
+.cameraList {
+  margin-top: 16px;
+}
+
+.table {
+  background-color: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.tableHeader,
+.cameraRow {
+  display: grid;
+  grid-template-columns: 32px 2fr 1.4fr 1.8fr 1.4fr 1fr 1fr 56px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.tableHeader {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #7e7e7e;
+}
+
+.headerCheckbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #ced4da;
+  cursor: pointer;
+}
+
+.tableBody {
+  background-color: #e0e0e0;
+}
+
+.cameraRow {
+  display: grid;
+  grid-template-columns: 32px 2fr 1.4fr 1.8fr 1.4fr 1fr 1fr 56px;
+  gap: 16px;
+  align-items: center;
+  padding: 0 20px;
+  height: 66px;
+  background-color: #ffffff;
+  border-bottom: 0.5px solid rgba(160, 160, 160, 0.5);
+}
+
+.cellCheckbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rowCheckbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #ced4da;
+  background: #ffffff;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.cellName {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Matches "Location" group in Figma which is at left: 56px */
+}
+
+.nameTop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 17px;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  /* Background color set inline in JSX, but default here */
+  background-color: #029262;
+}
+
+.cameraNameText {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  color: #545454;
+}
+
+.nameSecondary {
+  /* Subtext */
+  padding: 0 14px; /* Matches Figma padding: 0px 14px */
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 15px;
+  color: #7e7e7e;
+  display: flex;
+  align-items: center;
+  height: 15px;
+}
+
+.cellHealth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.healthIndicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.healthIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.healthGradeCircle {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #ced4da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-inter);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  text-align: center;
+  color: #343434;
+}
+
+.cellLocation {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0;
+  gap: 4px;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  color: #545454;
+  text-align: left;
+}
+
+.cellRecorder,
+.cellTasks {
+  font-family: var(--font-roboto);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #545454;
+}
+
+.cellTasks {
+  display: flex;
+  align-items: center;
+}
+
+.cellStatus {
+  display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 4px 8px;
+gap: 8px;
+
+}
+
+
+.statusBadge {
+  width: 62px;
+  height: 23px;
+  border-radius: 2px;
+  font-family: var(--font-inter);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: center;
+}
+
+.statusBadgeActive {
+  background: rgba(2, 146, 98, 0.1);
+  color: #029262;
+}
+
+.statusBadgeInactive {
+  background: #F0F0F0;
+  color: #545454;
+}
+
+
+.cellActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding: 13px 20px;
+  background-color: #ffffff;
+}
+
+.paginationInner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.paginationPageSize {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paginationPageSizeValue {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #545454;
+}
+
+.paginationInfo {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #545454;
+}
+
+.paginationActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.paginationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
