@@ -49,7 +49,7 @@ This will install all required packages including:
 The application requires API credentials to fetch camera data. Create a `.env` file in the `my-app` directory with the following variables:
 
 ```env
-VITE_WOBOT_ENDPOINT=https://api-app-staging.wobot.ai/app/v1/cameras
+VITE_WOBOT_ENDPOINT= https://hiring-assignment.wobot.ai/api/v1/
 VITE_WOBOT_API_TOKEN=your_api_token_here
 ```
 
