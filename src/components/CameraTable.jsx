@@ -2,14 +2,11 @@ import React, { useState, useEffect } from "react";
 import "../style.css";
 import { Pagination } from "./Pagination";
 
-function getHealthColor(grade) {
-  if (grade === "A") return "#029262";
-  if (grade === "B" || grade === "C") return "#FF7E17";
-  return "#CED4DA";
-}
 
 function CameraRow({ camera, onToggleSelect, onStatusUpdate, onDelete }) {
-  const isActive = camera.status === "Active";
+  const isActive = camera.status === "active";
+
+  console.log("CameraRow →", camera);
 
   return (
     <div className="cameraRow">
@@ -38,62 +35,15 @@ function CameraRow({ camera, onToggleSelect, onStatusUpdate, onDelete }) {
         <div className="nameSecondary">{camera.device_type || ""}</div>
       </div>
 
-      <div className="cellHealth">
-        {camera.health?.cloud && (
-          <div className="healthIndicator">
-            <img
-              className="healthIcon"
-              src="/Cloud.svg"
-              alt="Cloud health"
-              width={16}
-              height={16}
-            />
-            <div
-              className="healthGradeCircle"
-              style={{
-                borderColor: getHealthColor(camera.health.cloud),
-              }}
-            >
-              {camera.health.cloud || "-"}
-            </div>
-          </div>
-        )}
-
-        {camera.health?.device && (
-          <div className="healthIndicator">
-            <img
-              className="healthIcon"
-              src="/Edge.svg"
-              alt="Device health"
-              width={16}
-              height={16}
-            />
-            <div
-              className="healthGradeCircle"
-              style={{
-                borderColor: getHealthColor(camera.health.device),
-              }}
-            >
-              {camera.health.device || "-"}
-            </div>
-          </div>
-        )}
-      </div>
-
       <div className="cellLocation">{camera.location || "N/A"}</div>
-
-      <div className="cellRecorder">{camera.recorder || "N/A"}</div>
-
-      <div className="cellTasks">
-        {camera.tasks ? `${camera.tasks} Tasks` : "N/A"}
-      </div>
+      <div className="cellModel">{camera.model || "N/A"}</div>
+      <div className="cellResolution">{camera.resolution || "N/A"}</div>
 
       <span
-        className={`statusBadge ${
-          isActive ? "statusBadgeActive" : "statusBadgeInactive"
-        }`}
+        className={`statusBadge ${isActive ? "statusBadgeActive" : "statusBadgeInactive"
+          }`}
       >
-        {camera.status}
+        {isActive ? "Active" : "Inactive"}
       </span>
 
       <div className="cellActions">
@@ -148,7 +98,11 @@ export function CameraTable({ cameras, onToggleSelect, onStatusUpdate, onDelete 
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentCameras = cameras.slice(indexOfFirstItem, indexOfLastItem);
+  // const currentCameras = cameras.slice(indexOfFirstItem, indexOfLastItem);
+  const currentCameras = Array.isArray(cameras)
+    ? cameras.slice(indexOfFirstItem, indexOfLastItem)
+    : [];
+
 
   return (
     <section className="cameraList">
@@ -162,10 +116,9 @@ export function CameraTable({ cameras, onToggleSelect, onStatusUpdate, onDelete 
             />
           </div>
           <div>NAME</div>
-          <div>HEALTH</div>
           <div>LOCATION</div>
-          <div>RECORDER</div>
-          <div>TASKS</div>
+          <div>MODEL</div>
+          <div>RESOLUTION</div>
           <div>STATUS</div>
           <div>ACTIONS</div>
         </div>

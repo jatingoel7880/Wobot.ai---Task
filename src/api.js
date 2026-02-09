@@ -14,8 +14,8 @@ export async function fetchCameras() {
       "Content-Type": "application/json",
     },
   });
-
   return response.data?.data ?? [];
+  
 }
 
 export async function updateCameraStatus(id, status) {
@@ -23,7 +23,7 @@ export async function updateCameraStatus(id, status) {
     throw new Error("WOBOT_API_TOKEN is not configured");
   }
 
-  const response = await axios.put(
+  const response = await axios.post(
     `${WOBOT_ENDPOINT}update/camera/status`,
     { id, status },
     {

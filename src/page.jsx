@@ -5,6 +5,8 @@ import { FiltersSection } from "./components/FiltersSection";
 import { CameraTable } from "./components/CameraTable";
 import { fetchCameras, updateCameraStatus } from "./api";
 
+
+
 function useCameras() {
   const [cameras, setCameras] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -13,9 +15,11 @@ function useCameras() {
     setLoading(true);
     try {
       const data = await fetchCameras();
-      setCameras(data);
+      console.log("AFTER fetchCameras →", data);
+      setCameras(Array.isArray(data) ? data : (data?.cameras || []));
     } catch (error) {
       console.error("Error fetching cameras:", error);
+      setCameras([]);
     } finally {
       setLoading(false);
     }
@@ -25,10 +29,13 @@ function useCameras() {
     loadCameras();
   }, []);
 
+  console.log("useCameras →", cameras);
+
   return { cameras, setCameras, refreshCameras: loadCameras };
 }
 
-export default function Home() {
+
+export default function Page() {
   const { cameras, setCameras, refreshCameras } = useCameras();
   const [searchQuery, setSearchQuery] = useState("");
   const [locationFilter, setLocationFilter] = useState("");
@@ -61,13 +68,12 @@ export default function Home() {
   ];
 
   const filteredCameras = cameras.filter((camera) => {
-    const name = (camera.name || "").toLowerCase();
-    const location = (camera.location || "").toLowerCase();
-
+    const searchFields = ["name", "location", "model", "resolution", "status"];
     const matchesSearch =
       !normalizedQuery ||
-      name.includes(normalizedQuery) ||
-      location.includes(normalizedQuery);
+      searchFields.some((field) =>
+        (camera[field] || "").toLowerCase().includes(normalizedQuery)
+      );
 
     const matchesLocation =
       !locationFilter || camera.location === locationFilter;
